@@ -15,10 +15,39 @@ function pdfContent(lines) {
     ).join("\n") + "\nET";
 }
 
+function ascii85Encode(buf) {
+    const out = [];
+    for (let i = 0; i < buf.length; i += 4) {
+        const chunk = buf.subarray(i, i + 4);
+        if (chunk.length === 4 && chunk[0] === 0 && chunk[1] === 0 && chunk[2] === 0 && chunk[3] === 0) {
+            out.push("z");
+            continue;
+        }
+        let value = 0;
+        for (let k = 0; k < 4; k += 1) value = (value * 256 + (chunk[k] || 0)) >>> 0;
+        const chars = [];
+        for (let k = 4; k >= 0; k -= 1) {
+            chars[k] = String.fromCharCode((value % 85) + 33);
+            value = Math.floor(value / 85);
+        }
+        out.push(chars.join(""));
+    }
+    return Buffer.from(out.join("") + "~>", "latin1");
+}
+
 function buildPdf(streamText, options) {
     const opts = options || {};
-    const data = opts.flate ? zlib.deflateSync(Buffer.from(streamText, "latin1")) : Buffer.from(streamText, "latin1");
-    const filter = opts.flate ? "/Filter /FlateDecode " : "";
+    let data;
+    let filter = "";
+    if (opts.ascii85) {
+        data = ascii85Encode(zlib.deflateSync(Buffer.from(streamText, "latin1")));
+        filter = "/Filter [ /ASCII85Decode /FlateDecode ] ";
+    } else if (opts.flate) {
+        data = zlib.deflateSync(Buffer.from(streamText, "latin1"));
+        filter = "/Filter /FlateDecode ";
+    } else {
+        data = Buffer.from(streamText, "latin1");
+    }
     const parts = [];
     parts.push(Buffer.from("%PDF-1.4\n", "latin1"));
     parts.push(Buffer.from("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n", "latin1"));
@@ -41,6 +70,10 @@ function makePdf(lines, options) {
 
 function makeCompressedPdf(lines) {
     return makePdf(lines, { flate: true });
+}
+
+function makeAscii85Pdf(lines) {
+    return makePdf(lines, { ascii85: true });
 }
 
 function makeScannedPdf() {
@@ -169,6 +202,7 @@ module.exports = {
     buildPdf,
     makePdf,
     makeCompressedPdf,
+    makeAscii85Pdf,
     makeScannedPdf,
     makeEncryptedPdf,
     makeZip,

@@ -134,6 +134,28 @@ describe("analyze.js file input", () => {
         assert.match(text, /Express\.js/);
     });
 
+    test("extracts text from an ASCII85 and FlateDecode PDF resume file", () => {
+        const text = analyze.extractPdfText(helpers.makeAscii85Pdf([
+            "AARAV SHARMA",
+            "Backend Developer",
+            "Node.js",
+            "PostgreSQL",
+            "Jest"
+        ]));
+        assert.match(text, /AARAV SHARMA/);
+        assert.match(text, /Backend Developer/);
+        assert.match(text, /Node\.js/);
+        assert.match(text, /PostgreSQL/);
+        assert.match(text, /Jest/);
+    });
+
+    test("reports an empty PDF", () => {
+        assert.throws(
+            () => analyze.extractPdfText(Buffer.alloc(0)),
+            (error) => error.code === "INPUT_INVALID_PDF"
+        );
+    });
+
     test("extracts text from a DOCX resume file and decodes XML entities", () => {
         const dir = fs.mkdtempSync(path.join(os.tmpdir(), "resume-skill-"));
         try {

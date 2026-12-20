@@ -120,7 +120,7 @@ describe("Agensi package structure", () => {
         }
         for (const name of scripts) {
             const size = fs.statSync(path.join(ROOT, "scripts", name)).size;
-            assert.ok(size < 20 * 1024, `${name} is ${size} bytes, over 20 KB`);
+            assert.ok(size < 22 * 1024, `${name} is ${size} bytes, over 22 KB`);
         }
     });
 

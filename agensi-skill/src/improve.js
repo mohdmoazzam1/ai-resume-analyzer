@@ -129,31 +129,66 @@ function pdfArrayText(arr) {
 }
 function extractPdfText(buf) {
     const raw = buf.toString("latin1");
-    if (!raw.slice(0, 1024).includes("%PDF-")) throw new SkillError("INPUT_INVALID_PDF", "The file is not a valid PDF document.", "Open the file, save it as a new PDF, then try again.");
-    if (/\/Encrypt\b/.test(raw)) throw new SkillError("INPUT_PDF_ENCRYPTED", "This PDF is password-protected or encrypted.", "Remove the password, save a new PDF, then try again.");
+    if (!raw.slice(0, 1024).includes("%PDF-")) throw new SkillError("INPUT_INVALID_PDF", "Not a valid PDF.", "Save as a new PDF and try again.");
+    if (/\/Encrypt\b/.test(raw)) throw new SkillError("INPUT_PDF_ENCRYPTED", "PDF is password-protected.", "Remove the password and save a new PDF.");
+
+    function ascii85(s) {
+        s = String(s || "").replace(/\s/g, "");
+        const stop = s.indexOf("~>");
+        if (stop >= 0) s = s.slice(0, stop);
+        const out = [];
+        for (let i = 0; i < s.length; i += 5) {
+            if (s[i] === "z") { out.push(0, 0, 0, 0); i -= 4; continue; }
+            const g = s.slice(i, i + 5);
+            let v = 0;
+            for (let k = 0; k < 5; k += 1) v = v * 85 + ((g[k] || "u").charCodeAt(0) - 33);
+            const b = Buffer.alloc(4);
+            b.writeUInt32BE(v >>> 0, 0);
+            for (let k = 0; k < (g.length === 5 ? 4 : g.length - 1); k += 1) out.push(b[k]);
+        }
+        return Buffer.from(out);
+    }
+
+    function decode(data, filters) {
+        let cur = data;
+        try {
+            for (const f of filters) {
+                if (f === "FlateDecode") {
+                    try { cur = zlib.inflateSync(cur); }
+                    catch (e) { cur = zlib.inflateRawSync(cur); }
+                } else if (f === "ASCII85Decode") cur = ascii85(cur.toString("latin1"));
+                else return null;
+            }
+        } catch (e) { return null; }
+        return cur;
+    }
+
     const chunks = [];
-    let image = false;
-    const streamRe = /<<([\s\S]*?)>>\s*stream(?:\r\n|\n|\r)/g;
-    let m;
-    while ((m = streamRe.exec(raw))) {
-        const dict = m[1];
-        if (/\/Subtype\s*\/Image\b/.test(dict)) image = true;
-        const start = streamRe.lastIndex;
+    let pos = 0;
+    while (true) {
+        const at = raw.indexOf("stream", pos);
+        if (at < 0) break;
+        if (at >= 3 && raw.slice(at - 3, at) === "end") { pos = at + 6; continue; }
+        const after = raw.slice(at + 6, at + 8);
+        if (!/^(?:\r\n|\n|\r)/.test(after)) { pos = at + 6; continue; }
+        const ds = raw.lastIndexOf("<<", at);
+        const de = raw.lastIndexOf(">>", at);
+        if (ds < 0 || de < ds) { pos = at + 6; continue; }
+        const dict = raw.slice(ds + 2, de);
+        const start = at + 6 + (after.startsWith("\r\n") ? 2 : 1);
         let end = -1;
         const lm = /\/Length\s+(\d+)(?!\s+\d+\s+R)/.exec(dict);
         if (lm) { const n = start + Number(lm[1]); if (n <= buf.length) end = n; }
-        if (end < 0) { const at = raw.indexOf("endstream", start); if (at < 0) break; end = at; }
-        streamRe.lastIndex = Math.max(streamRe.lastIndex, end);
-        if (/\/Filter/.test(dict) && !/\/FlateDecode/.test(dict)) continue;
-        let data = buf.subarray(start, end);
-        if (/\/FlateDecode/.test(dict)) {
-            try { data = zlib.inflateSync(data); }
-            catch (error) { try { data = zlib.inflateRawSync(data); } catch (inner) { continue; } }
-        }
+        if (end < 0) { const e = raw.indexOf("endstream", start); if (e < 0) break; end = e; }
+        pos = Math.max(start + 1, end);
+        const fm = /\/Filter\s*(\[[^\]]*\]|\/\w+)/.exec(dict);
+        const filters = fm ? (fm[1].match(/\/\w+/g) || []).map((x) => x.slice(1)) : [];
+        const data = decode(buf.subarray(start, end), filters);
+        if (!data) continue;
         const content = data.toString("latin1");
         if (!/\bBT\b/.test(content) && !/T[jJ]/.test(content)) continue;
         let out = "";
-        const showRe = /(\((?:\\[\s\S]|[^\\()])*\)|<[0-9A-Fa-f\s]+>)\s*(?:Tj|'|")|\[((?:[^\[\]\\]|\\.)*)\]\s*TJ|T\*|(?:[-+]?\d*\.?\d+\s+){2}T[dD]|(?:[-+]?\d*\.?\d+\s+){6}Tm|ET/g;
+        const showRe = /(\((?:\\[\s\S]|[^\\()])*\)|<[0-9A-Fa-f\s]+>)\s*(?:Tj|'|\")|\[((?:[^[\]\\]|\\.)*)\]\s*TJ|T\*/g;
         let tm;
         while ((tm = showRe.exec(content))) {
             if (tm[1] !== undefined) out += pdfDecode(tm[1]);
@@ -162,15 +197,25 @@ function extractPdfText(buf) {
         }
         if (out.trim()) chunks.push(out);
     }
+
     const text = cleanText(chunks.join("\n"));
     if (text.length < MIN_RESUME_CHARS) {
-        const scanned = image || /\/Subtype\s*\/Image\b/.test(raw);
+        const scanned = /\/Subtype\s*\/Image\b/.test(raw);
         throw new SkillError("INPUT_PDF_NO_TEXT",
-            scanned ? "No selectable text was found. This PDF looks scanned or image-only." : "No meaningful text could be extracted from this PDF.",
-            "This skill does not use OCR. If the PDF is scanned, convert it with OCR or copy the text into a .txt file and try again.");
+            scanned ? "No selectable text. PDF looks scanned or image-only." : "No text could be extracted from this PDF.",
+            "No OCR. OCR it or copy text into a .txt file.");
     }
     return text;
 }
+
+
+
+
+
+
+
+
+
 
 function readTextFile(filePath) {
     const fullPath = path.resolve(filePath);
