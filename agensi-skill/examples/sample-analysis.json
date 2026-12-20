@@ -1,0 +1,37 @@
+{
+  "success": true,
+  "analysis": {
+    "matchScore": 82,
+    "matchingSkills": [
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Sequelize",
+      "REST API design",
+      "JWT authentication",
+      "Jest",
+      "Supertest",
+      "Git"
+    ],
+    "missingSkills": [
+      "Docker",
+      "AWS",
+      "deployment pipelines"
+    ],
+    "recommendations": [
+      "Add a bullet about API security or validation work to match the secure REST API requirement.",
+      "Mention Docker only if the candidate has used it, for example in a project or at work.",
+      "Add measurable results to the Northwind Apps bullets, such as response time or number of endpoints.",
+      "Show testing practice with a short example of what the Jest and Supertest tests covered."
+    ],
+    "improvedSummary": "Backend developer with 3 years of experience building REST APIs with Node.js, Express.js and PostgreSQL. Focused on secure API design with JWT authentication and on automated API testing with Jest and Supertest."
+  },
+  "meta": {
+    "model": "qwen2.5:7b",
+    "ollamaHost": "http://localhost:11434",
+    "resumeChars": 545,
+    "jobDescriptionChars": 476,
+    "generatedAt": "2026-01-01T12:00:00.000Z",
+    "disclaimer": "The match score is an AI-generated estimate, not an official ATS score."
+  }
+}

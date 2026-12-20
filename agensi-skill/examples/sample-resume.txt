@@ -1,0 +1,22 @@
+Maya Cortez
+Backend Developer
+
+Summary
+Backend developer with 3 years of experience building REST APIs with Node.js and Express.js.
+
+Skills
+- JavaScript, Node.js, Express.js
+- PostgreSQL, Sequelize
+- REST API design
+- JWT authentication, bcrypt
+- Jest, Supertest
+- Git, GitHub
+
+Experience
+Backend Developer, Northwind Apps (2023 - present)
+- Built REST endpoints for an inventory service with Express.js and PostgreSQL.
+- Added JWT authentication and request validation to an internal API.
+- Wrote API tests with Jest and Supertest.
+
+Education
+BSc Computer Science, State University, 2022

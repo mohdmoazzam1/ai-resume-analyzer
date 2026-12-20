@@ -1,0 +1,18 @@
+Node.js Developer
+
+About the role
+We are looking for a Node.js Developer to build and maintain backend services for a small product team. This is a synthetic example job description for the skill.
+
+Responsibilities
+- Build REST APIs with Node.js and Express.js.
+- Write automated tests with Jest.
+- Implement authentication and authorization with JWT.
+- Work with Git, code review, and continuous integration.
+- Collaborate with front-end developers and product managers.
+
+Requirements
+- 2+ years of experience with Node.js and Express.js.
+- Strong knowledge of REST API design and JWT authentication.
+- Experience with automated testing using Jest.
+- Familiarity with Git and collaborative development workflows.
+- TypeScript experience is a plus.

@@ -1,0 +1,16 @@
+Backend Developer (Node.js)
+
+We are looking for a Backend Developer to build and maintain REST APIs.
+
+Requirements:
+- Strong Node.js and Express.js experience
+- PostgreSQL and Sequelize
+- REST API design and JWT authentication
+- Docker and container-based deployment
+- AWS experience (EC2, RDS) is a plus
+- Git and automated testing with Jest
+
+Responsibilities:
+- Design and build secure REST APIs
+- Write tests and review code
+- Work with the team on deployment pipelines

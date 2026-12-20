@@ -1,0 +1,103 @@
+{
+  "success": true,
+  "resumeChars": 588,
+  "results": [
+    {
+      "rank": 1,
+      "label": "Node.js Developer",
+      "source": "examples/sample-job-nodejs.txt",
+      "analysis": {
+        "matchScore": 88,
+        "matchingSkills": [
+          "Node.js",
+          "Express.js",
+          "REST API design",
+          "JWT authentication",
+          "Jest",
+          "Git"
+        ],
+        "missingSkills": [
+          "TypeScript"
+        ],
+        "recommendations": [
+          "Highlight API testing and authentication work in the experience section."
+        ],
+        "improvedSummary": "Backend Developer with 3 years of experience building REST APIs with Node.js, Express.js and PostgreSQL."
+      },
+      "relative": {
+        "scoreDeltaFromTop": 0,
+        "matchingSkillsDelta": 0,
+        "missingSkillsDelta": 0
+      }
+    },
+    {
+      "rank": 2,
+      "label": "Backend Developer (Node.js)",
+      "source": "examples/sample-job-description.txt",
+      "analysis": {
+        "matchScore": 82,
+        "matchingSkills": [
+          "Node.js",
+          "Express.js",
+          "PostgreSQL",
+          "Sequelize",
+          "REST API design",
+          "JWT authentication",
+          "Jest",
+          "Git"
+        ],
+        "missingSkills": [
+          "Docker",
+          "AWS"
+        ],
+        "recommendations": [
+          "Add measurable results to the Northwind Apps bullet points."
+        ],
+        "improvedSummary": "Backend Developer with 3 years of experience building REST APIs with Node.js, Express.js and PostgreSQL."
+      },
+      "relative": {
+        "scoreDeltaFromTop": -6,
+        "matchingSkillsDelta": 2,
+        "missingSkillsDelta": 1
+      }
+    },
+    {
+      "rank": 3,
+      "label": "Full Stack Developer",
+      "source": "examples/sample-job-fullstack.txt",
+      "analysis": {
+        "matchScore": 64,
+        "matchingSkills": [
+          "JavaScript",
+          "Node.js",
+          "PostgreSQL",
+          "Git"
+        ],
+        "missingSkills": [
+          "React",
+          "Docker",
+          "CI/CD"
+        ],
+        "recommendations": [
+          "Add front-end work only if it is supported by real projects."
+        ],
+        "improvedSummary": "Backend Developer with 3 years of experience building REST APIs with Node.js and PostgreSQL."
+      },
+      "relative": {
+        "scoreDeltaFromTop": -24,
+        "matchingSkillsDelta": -2,
+        "missingSkillsDelta": 1
+      }
+    }
+  ],
+  "failures": [],
+  "meta": {
+    "model": "qwen2.5:7b",
+    "ollamaHost": "http://localhost:11434",
+    "generatedAt": "2026-01-01T12:00:00.000Z",
+    "jobCount": 3,
+    "successCount": 3,
+    "failureCount": 0,
+    "disclaimer": "The match score is an AI-generated estimate, not an official ATS score."
+  }
+}

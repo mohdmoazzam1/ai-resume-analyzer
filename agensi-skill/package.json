@@ -1,0 +1,15 @@
+{
+  "name": "ai-resume-analyzer-skill",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Standalone Agensi skill: analyze resumes (TXT, PDF, DOCX) against jobs with local Ollama, compare multiple jobs, suggest resume improvements, and build Markdown or HTML reports.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check-setup.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

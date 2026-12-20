@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "suggestions": [
+    {
+      "category": "Achievement or responsibility bullet",
+      "originalText": "Built REST endpoints for an inventory service with Express.js and PostgreSQL.",
+      "improvedText": "Developed and maintained REST endpoints for an inventory service using Express.js and PostgreSQL.",
+      "explanation": "Uses stronger action verbs and clearer structure while keeping the same responsibility.",
+      "verify": "Confirm that you built and maintained these endpoints."
+    },
+    {
+      "category": "Professional summary",
+      "originalText": "Backend developer with 3 years of experience building REST APIs with Node.js and Express.js.",
+      "improvedText": "Backend developer with 3 years of experience building REST APIs using Node.js and Express.js.",
+      "explanation": "Uses more direct wording and keeps the original experience level.",
+      "verify": "Confirm the 3 years of experience and the technologies listed."
+    }
+  ],
+  "questionsForUser": [
+    "Do you have measurable results for the inventory API work?"
+  ],
+  "learningSuggestions": [
+    "Learn Docker and container-based deployment if you want to target roles that require it."
+  ],
+  "overallNotes": "Use stronger action verbs and keep every claim supported by the resume.",
+  "removedSuggestions": 0,
+  "meta": {
+    "model": "qwen2.5:7b",
+    "ollamaHost": "http://localhost:11434",
+    "resumeChars": 588,
+    "jobDescriptionChars": 0,
+    "generatedAt": "2026-01-01T12:00:00.000Z",
+    "disclaimer": "Suggestions are AI-generated. Verify every fact before use. The original resume is not changed."
+  }
+}

@@ -1,0 +1,18 @@
+Full Stack Developer
+
+About the role
+We are looking for a Full Stack Developer to build web applications across the front end and back end. This is a synthetic example job description for the skill.
+
+Responsibilities
+- Build responsive user interfaces with React and JavaScript.
+- Develop backend services and REST APIs with Node.js.
+- Design and query PostgreSQL databases.
+- Package and deploy applications with Docker and CI/CD pipelines.
+- Review code and collaborate with designers and product managers.
+
+Requirements
+- Experience with JavaScript, React, and Node.js.
+- Working knowledge of PostgreSQL.
+- Experience with Docker and CI/CD.
+- Familiarity with Git and Agile teamwork.
+- Strong communication and problem-solving skills.
